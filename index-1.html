@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breakfast Blitz — Fuel Your Morning</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+    /* ── TOKENS ── */
+    :root {
+      --forest:  #1a3622;
+      --forest-deep: #0f2016;
+      --forest-mid:  #234a2e;
+      --forest-light:#2d5c3a;
+      --gold:    #c9a84c;
+      --gold-light: #e2c06e;
+      --gold-pale:  #f5e9c8;
+      --cream:   #faf7ef;
+      --white:   #ffffff;
+      --text-dark: #0f1a11;
+      --text-mid:  #3a5040;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--forest-deep);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5%;
+      background: rgba(15,32,22,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--cream); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250,247,239,0.72);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      padding: 0 5%;
+      background: var(--forest-deep);
+    }
+
+    /* Radial botanical glow */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 55%, rgba(45,92,58,0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Subtle grain texture */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(250,247,239,0.75);
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      max-width: 480px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.95rem 2.2rem;
+      background: var(--gold);
+      color: var(--forest-deep);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.95rem 2.2rem;
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* Decorative right column */
+    .hero-visual {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 42%;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1;
+      animation: fadeIn 1.4s ease both;
+    }
+    .hero-bottle {
+      width: min(320px, 80%);
+      aspect-ratio: 1 / 2.4;
+      background: linear-gradient(160deg, var(--forest-light) 0%, var(--forest-deep) 100%);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 80px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.2rem;
+      padding: 2.5rem 1.5rem;
+      box-shadow:
+        0 0 80px rgba(201,168,76,0.08),
+        inset 0 1px 0 rgba(201,168,76,0.2),
+        inset 0 -1px 0 rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bottle::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 55%;
+      background: linear-gradient(180deg, rgba(201,168,76,0.07) 0%, transparent 100%);
+    }
+    .bottle-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+    .bottle-divider {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .bottle-name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .bottle-flavour {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250,247,239,0.55);
+      text-align: center;
+    }
+    .bottle-protein {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .bottle-protein span {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(250,247,239,0.6);
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+    .bottle-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--forest-deep);
+      background: var(--gold);
+      padding: 0.3rem 0.9rem;
+      border-radius: 2px;
+    }
+    .bottle-vol {
+      font-size: 0.72rem;
+      color: rgba(250,247,239,0.45);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 5%; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--gold);
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+    .lead {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(250,247,239,0.65);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── PRODUCT ── */
+    #product {
+      background: var(--forest-deep);
+      position: relative;
+    }
+    #product::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.35), transparent);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, var(--forest-mid) 0%, var(--forest-deep) 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    }
+    .product-card-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+    .product-card h3 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.4rem;
+    }
+    .product-desc {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: rgba(250,247,239,0.65);
+      margin-bottom: 2rem;
+    }
+    .product-price {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .product-price sup {
+      font-size: 1rem;
+      vertical-align: super;
+      font-weight: 700;
+    }
+    .product-price small {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(250,247,239,0.45);
+      margin-left: 0.4rem;
+    }
+
+    .product-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .stat {
+      padding: 1.2rem 1.5rem;
+      border: 1px solid rgba(201,168,76,0.08);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250,247,239,0.5);
+    }
+
+    /* Right side ingredient/feature list */
+    .product-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .feature-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .feature-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .feature-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .feature-body {
+      font-size: 0.85rem;
+      color: rgba(250,247,239,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── WHY US ── */
+    #why {
+      background: var(--cream);
+      color: var(--text-dark);
+      position: relative;
+    }
+    #why .section-label { color: var(--forest); }
+    #why .section-label::before { background: var(--forest); }
+    #why h2 { color: var(--forest-deep); }
+    #why h2 em { color: var(--gold); }
+    #why .lead { color: var(--text-mid); }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+      margin-top: 4rem;
+      background: rgba(26,54,34,0.12);
+    }
+    .pillar {
+      background: var(--cream);
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .pillar:hover { background: var(--forest-deep); }
+    .pillar:hover .pillar-title,
+    .pillar:hover .pillar-body { color: var(--cream); }
+    .pillar:hover .pillar-body { opacity: 0.65; }
+    .pillar:hover .pillar-num { color: rgba(201,168,76,0.2); }
+    .pillar:hover .pillar-icon-wrap {
+      background: rgba(201,168,76,0.12);
+      border-color: rgba(201,168,76,0.35);
+    }
+    .pillar:hover .pillar-icon { filter: brightness(2); }
+
+    .pillar-num {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(26,54,34,0.06);
+      line-height: 1;
+      transition: color 0.3s;
+    }
+    .pillar-icon-wrap {
+      width: 56px; height: 56px;
+      border: 1px solid rgba(26,54,34,0.18);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.8rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .pillar-icon { font-size: 1.5rem; transition: filter 0.3s; }
+    .pillar-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      margin-bottom: 0.6rem;
+      transition: color 0.3s;
+    }
+    .pillar-body {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-mid);
+      transition: color 0.3s, opacity 0.3s;
+    }
+
+    /* ── WHERE TO BUY ── */
+    #where {
+      background: var(--forest-deep);
+      position: relative;
+    }
+    #where::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    }
+
+    .stores-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 4rem;
+    }
+    .store-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .store-card {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.6rem 2rem;
+      border: 1px solid rgba(201,168,76,0.18);
+      background: rgba(45,92,58,0.12);
+      transition: border-color 0.25s, background 0.25s;
+      cursor: default;
+    }
+    .store-card:hover {
+      border-color: rgba(201,168,76,0.45);
+      background: rgba(45,92,58,0.25);
+    }
+    .store-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .store-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .store-note {
+      font-size: 0.78rem;
+      color: rgba(250,247,239,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    .chilled-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(201,168,76,0.35);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2rem;
+    }
+
+    .where-callout {
+      background: linear-gradient(145deg, var(--forest-mid), var(--forest-deep));
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 3rem;
+      height: fit-content;
+    }
+    .where-callout-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .where-callout-body {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(250,247,239,0.6);
+      margin-bottom: 2rem;
+    }
+    .where-callout .btn-gold { font-size: 0.76rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -10%;
+      width: 60%;
+      aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 1.2rem; }
+    .contact-info .lead { margin-bottom: 2.5rem; }
+
+    .contact-detail {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text {
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .contact-form-area {
+      background: rgba(15,32,22,0.6);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 3rem;
+    }
+    .contact-form-area h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .contact-form-area p {
+      font-size: 0.83rem;
+      color: rgba(250,247,239,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250,247,239,0.55);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 0.85rem 1rem;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: rgba(201,168,76,0.6); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(250,247,239,0.25); }
+    .form-group textarea { height: 100px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--forest-deep);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 2.5rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: rgba(250,247,239,0.6); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(250,247,239,0.3);
+      letter-spacing: 0.08em;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.75rem;
+      color: rgba(250,247,239,0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-visual { display: none; }
+      .product-grid,
+      .stores-layout,
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pillars { grid-template-columns: 1fr 1fr; }
+      nav { padding: 1rem 4%; }
+      .nav-links { gap: 1.2rem; }
+    }
+    @media (max-width: 600px) {
+      .pillars { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      h1 { font-size: clamp(2.8rem, 12vw, 5rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Breakfast<span> Blitz</span></div>
+    <ul class="nav-links">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#where">Find Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">New Zealand's Premium Plant Protein</div>
+      <h1>Breakfast<br><em>Blitz</em></h1>
+      <p class="hero-tagline">Fuel your morning.<br>Blitz your limits.</p>
+      <div class="hero-cta-group">
+        <a href="#product" class="btn-gold">Shop Now →</a>
+        <a href="#where" class="btn-outline">Find a Store</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-bottle">
+        <div class="bottle-logo">BREAKFAST BLITZ</div>
+        <div class="bottle-divider"></div>
+        <div class="bottle-name">Banana Blitz<br>Sport</div>
+        <div class="bottle-flavour">Caramelised Banana & Vanilla Cream</div>
+        <div class="bottle-divider"></div>
+        <div class="bottle-protein">30g<span>protein</span></div>
+        <div class="bottle-badge">Plant Based · HPP</div>
+        <div class="bottle-vol">400ml Ready to Drink</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section id="product">
+    <div class="section-label">Our Flagship Product</div>
+    <h2>Made to <em>Perform</em></h2>
+    <p class="lead">One bottle. Packed with everything your morning demands — and nothing it doesn't.</p>
+
+    <div class="product-grid">
+      <div class="product-card reveal">
+        <div class="product-card-eyebrow">Ready to Drink · 400ml</div>
+        <h3>Banana Blitz<br>Sport</h3>
+        <p class="product-desc">
+          A silky, cold-processed plant-based protein shake bursting with caramelised banana and vanilla cream flavour. No artificial ingredients. No compromises. Just clean fuel for athletes and busy mornings alike.
+        </p>
+        <div class="product-price">
+          <sup>NZ$</sup>6.50<small>per bottle</small>
+        </div>
+        <div class="product-stats">
+          <div class="stat">
+            <div class="stat-num">30g</div>
+            <div class="stat-label">Plant Protein</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">400ml</div>
+            <div class="stat-label">Volume</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">HPP</div>
+            <div class="stat-label">Cold Processed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Artificial Ingredients</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-features reveal">
+        <div class="feature-item">
+          <div class="feature-icon">🌱</div>
+          <div>
+            <div class="feature-title">100% Plant Based</div>
+            <div class="feature-body">Every gram of protein sourced from premium plant ingredients. Completely free from animal products — powerful enough for serious athletes.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <div>
+            <div class="feature-title">Electrolytes Included</div>
+            <div class="feature-body">Formulated with electrolytes to support hydration and peak performance — whether you're training hard or racing out the door.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💊</div>
+          <div>
+            <div class="feature-title">B Vitamin Complex</div>
+            <div class="feature-body">A targeted blend of B vitamins to fuel your metabolism and support natural energy production throughout your morning.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🍌</div>
+          <div>
+            <div class="feature-title">Caramelised Banana & Vanilla Cream</div>
+            <div class="feature-body">Rich, indulgent flavour with no artificial sweeteners or flavourings. Taste the difference that real ingredients make.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="section-label">Why Choose Us</div>
+    <h2>The <em>Breakfast Blitz</em><br>Difference</h2>
+    <p class="lead">We don't cut corners. Every decision — from ingredients to process — is made with your body and the planet in mind.</p>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon-wrap"><span class="pillar-icon">🌿</span></div>
+        <div class="pillar-title">Plant Based</div>
+        <div class="pillar-body">Proudly 100% plant-based from the ground up. We believe the most powerful fuel comes from plants, not compromise.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon-wrap"><span class="pillar-icon">🧊</span></div>
+        <div class="pillar-title">HPP Cold Pressed</div>
+        <div class="pillar-body">High Pressure Processing preserves nutrients and freshness without heat — so what's in the bottle is exactly what nature intended.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon-wrap"><span class="pillar-icon">💪</span></div>
+        <div class="pillar-title">30g Protein</div>
+        <div class="pillar-body">A serious protein hit — 30g per bottle — to fuel muscle recovery, keep you full, and power you through whatever the day brings.</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">04</div>
+        <div class="pillar-icon-wrap"><span class="pillar-icon">✅</span></div>
+        <div class="pillar-title">No Artificial Ingredients</div>
+        <div class="pillar-body">Clean label, full stop. No artificial flavours, sweeteners, colours, or preservatives — ever. Just real ingredients you can trust.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE TO BUY -->
+  <section id="where">
+    <div class="section-label">Available Now</div>
+    <h2>Find Us <em>Near You</em></h2>
+    <p class="lead">Breakfast Blitz is stocked in the chilled aisle at leading supermarkets across New Zealand.</p>
+
+    <div class="stores-layout">
+      <div>
+        <div class="store-cards">
+          <div class="store-card reveal">
+            <div class="store-icon">🛒</div>
+            <div>
+              <div class="store-name">Woolworths</div>
+              <div class="store-note">Available nationwide · Chilled aisle</div>
+            </div>
+          </div>
+          <div class="store-card reveal">
+            <div class="store-icon">🛒</div>
+            <div>
+              <div class="store-name">New World</div>
+              <div class="store-note">Available nationwide · Chilled aisle</div>
+            </div>
+          </div>
+          <div class="store-card reveal">
+            <div class="store-icon">🛒</div>
+            <div>
+              <div class="store-name">Pak'nSave</div>
+              <div class="store-note">Available nationwide · Chilled aisle</div>
+            </div>
+          </div>
+        </div>
+        <div class="chilled-badge reveal">
+          ❄️ &nbsp;Look for us in the chilled aisle
+        </div>
+      </div>
+
+      <div class="where-callout reveal">
+        <div class="where-callout-title">Can't find us at your local store?</div>
+        <p class="where-callout-body">
+          We're expanding fast across New Zealand. If Breakfast Blitz isn't in your local store yet, get in touch — we'd love to hear from you and help you get your hands on a bottle.
+        </p>
+        <a href="#contact" class="btn-gold">Contact Us →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2>Let's Talk <em>Morning Fuel</em></h2>
+        <p class="lead">Questions about Breakfast Blitz? Trade enquiries? Stockist requests? We'd love to hear from you.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <a href="mailto:hello@breakfastblitz.co.nz" class="contact-detail-text">hello@breakfastblitz.co.nz</a>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">New Zealand</div>
+        </div>
+      </div>
+
+      <div class="contact-form-area reveal">
+        <h3>Send a Message</h3>
+        <p>We'll get back to you within one business day.</p>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="First Last" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Trade enquiry, Stockist request..." />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button class="btn-gold" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="alert('Message sent! We\'ll be in touch soon.')">Send Message →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Breakfast<span> Blitz</span></div>
+    <div class="footer-copy">© 2025 Breakfast Blitz Limited. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="mailto:hello@breakfastblitz.co.nz">Contact</a>
+      <a href="#product">Product</a>
+      <a href="#where">Stockists</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // Nav scroll style
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 40
+        ? '0 4px 30px rgba(0,0,0,0.35)'
+        : 'none';
+    });
+  </script>
+</body>
+</html>
